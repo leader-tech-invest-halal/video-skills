@@ -228,13 +228,13 @@ def contact_sheet(items, out_path, cols=4, cell_w=270):
 
 
 def cut_strip(video, t, fps, out_path, n_before=3, n_after=3, width=200):
-    """Bande d'images consécutives autour d'une coupe : sert à identifier la transition."""
+    """Bande d'images consécutives autour d'une coupe (0f = 1re image du nouveau plan) : sert à identifier la transition."""
     step = 1.0 / fps
     tmp = Path(out_path).with_suffix("")
     imgs = []
     for k in range(-n_before, n_after + 1):
         p = f"{tmp}_{k + n_before}.jpg"
-        save_frame(video, t + (k + 0.5) * step, p, width=width)
+        save_frame(video, t + k * step - 0.25 * step, p, width=width)   # ffmpeg prend la 1re image >= cible : -0.25 image évite le décalage
         imgs.append((p, f"{k:+d}f"))
     contact_sheet(imgs, out_path, cols=len(imgs), cell_w=width)
     for p, _ in imgs:

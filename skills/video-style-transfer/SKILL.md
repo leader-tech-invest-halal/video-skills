@@ -38,7 +38,7 @@ python3 scripts/analyze_reference.py modele.mp4 --out analyse_modele/
 ```
 
 Produit : `analysis.json` (🔬 mesures), `sheet_start_*.jpg` / `sheet_mid_*.jpg` (planches de contact par plan),
-`cuts/cut_*.jpg` (7 images consécutives autour de chaque coupe), `recipe.draft.json` (brouillon).
+`cuts/cut_*.jpg` (7 images consécutives autour de chaque coupe, de −3f à +3f), `recipe.draft.json` (brouillon).
 
 Si le nombre de plans paraît faux (trop/pas assez), relance avec `--scene-threshold 0.2` (plus sensible) ou `0.45` (moins).
 
@@ -48,7 +48,7 @@ Les mesures ne disent ni le style du texte ni le type de transition. **Ouvre les
 
 1. `sheet_start_*.jpg` et `sheet_mid_*.jpg` : structure globale, cadrage, texte à l'écran, sous-titres, palette.
 2. `cuts/cut_*.jpg` : une bande de 7 images (-3f…+3f) par coupe. Identifie la transition :
-   - changement net entre -1f et +1f → **cut** ;
+   - changement net entre -1f et 0f (0f = 1re image du nouveau plan) → **cut** ;
    - image blanche/claire au milieu → **flash** ; noire → **dip_black** ;
    - mélange progressif → **fade/dissolve** ;
    - image qui glisse → **slide_left/right/up** ; zoom brusque → **zoom**.
