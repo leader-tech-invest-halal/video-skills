@@ -1,0 +1,89 @@
+{
+  "name": "example-punchy-reel",
+  "notes": "Exemple générique 9:16 : hook en pop, flash puis cuts, slide, bandeau CTA, sous-titres mot par mot. À copier puis adapter à ton modèle.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "beats": [
+    {
+      "dur": 0.9,
+      "transition_in": "cut",
+      "texts": [
+        {
+          "content": "{{hook}}",
+          "position": "center",
+          "size": 0.07,
+          "anim": "pop",
+          "uppercase": true,
+          "stroke": 0.08,
+          "start": 0.05
+        }
+      ]
+    },
+    {
+      "dur": 1.5,
+      "transition_in": "flash",
+      "texts": []
+    },
+    {
+      "dur": 0.6,
+      "transition_in": "cut",
+      "texts": []
+    },
+    {
+      "dur": 2.0,
+      "zoom": {
+        "from": 1.0,
+        "to": 1.3,
+        "ease": "out"
+      },
+      "transition_in": "slide_left",
+      "texts": []
+    },
+    {
+      "dur": 1.0,
+      "transition_in": "cut",
+      "texts": [
+        {
+          "content": "{{cta}}",
+          "position": "bottom",
+          "size": 0.05,
+          "anim": "slide_up",
+          "box": "#000000",
+          "start": 0.1
+        }
+      ]
+    },
+    {
+      "dur": 1.5,
+      "transition_in": "fade",
+      "texts": []
+    }
+  ],
+  "grade": {
+    "strength": 0.7,
+    "contrast": 1.05,
+    "saturation": 1.1,
+    "warmth": 0.0,
+    "vignette": false
+  },
+  "captions": {
+    "enabled": true,
+    "style": "karaoke",
+    "position": "lower_third",
+    "size": 0.05,
+    "highlight": "#FFD400",
+    "uppercase": true,
+    "words_per_line": 3
+  },
+  "audio": {
+    "keep_source_voice": true,
+    "loudness_target_lufs": -14,
+    "music": {
+      "volume": 0.2,
+      "duck": true
+    }
+  }
+}

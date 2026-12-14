@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+*.mp4
+*.mov
+analyse_*/
+resultat*/
+!.env.example
